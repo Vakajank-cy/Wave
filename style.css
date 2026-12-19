@@ -91,3 +91,7 @@ audio { width: min(100%, 400px); height: 35px; margin-top: 8px; }
 .track.active { outline: 1px solid #c4f56b; }
 .track button.remove { background: transparent; color: #9299a9; padding: 10px 12px; }
 .track button.remove:hover { color: #ff6b6b; }
+
+.langs { display: flex; gap: 4px; }
+.langs button { background: none; border: 1px solid #2a2f3a; color: #9299a9; border-radius: 8px; padding: 4px 8px; font-weight: bold; cursor: pointer; }
+.langs button[aria-pressed="true"] { background: #c4f56b; color: #0b0d12; border-color: #c4f56b; }

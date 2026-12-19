@@ -9,8 +9,8 @@
   var cfg = window.UPDATE_CHECK;
   if (!cfg || !window.fetch) return;
   var KEY = 'updateCheck:' + cfg.repo;
-  var lt = /^lt\b/i.test(navigator.language || document.documentElement.lang || '');
-  var T = function (l, e) { return lt ? l : e; };
+  var lang = (document.documentElement.lang || navigator.language || 'en').slice(0, 2).toLowerCase();
+  var T = function (l, e, r) { return lang === 'lt' ? l : lang === 'ru' ? r : e; };
 
   function newer(a, b) {
     var pa = String(a).replace(/^v/, '').split(/[.-]/), pb = String(b).replace(/^v/, '').split(/[.-]/);
@@ -36,14 +36,14 @@
       'max-width:calc(100% - 24px);padding:10px 12px 10px 16px;border-radius:14px;background:rgba(28,28,30,.94);color:#fff;' +
       'font:14px/1.3 -apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35);backdrop-filter:blur(12px)';
     var text = document.createElement('span');
-    text.textContent = T('Yra nauja ' + cfg.name + ' versija: ' + latest, cfg.name + ' ' + latest + ' is available');
+    text.textContent = T('Yra nauja ' + cfg.name + ' versija: ' + latest, cfg.name + ' ' + latest + ' is available', 'Доступна новая версия ' + cfg.name + ': ' + latest);
     var go = document.createElement('a');
     go.href = href; go.target = '_blank'; go.rel = 'noopener';
-    go.textContent = T('Atsisiųsti', 'Download');
+    go.textContent = T('Atsisiųsti', 'Download', 'Скачать');
     go.style.cssText = 'color:#fff;background:#0a84ff;padding:6px 12px;border-radius:9px;text-decoration:none;font-weight:600;white-space:nowrap';
     var x = document.createElement('button');
     x.textContent = '✕';
-    x.setAttribute('aria-label', T('Uždaryti', 'Close'));
+    x.setAttribute('aria-label', T('Uždaryti', 'Close', 'Закрыть'));
     x.style.cssText = 'background:none;border:0;color:#aaa;font-size:16px;cursor:pointer;padding:4px';
     x.onclick = function () { save({ last: Date.now(), skip: latest }); bar.remove(); };
     bar.appendChild(text); bar.appendChild(go); bar.appendChild(x);

@@ -18,7 +18,7 @@ jobs:
           tag_name: ${{ inputs.tag }}
           make_latest: true
           body: |
-            **New:** Wave tells you when a new version is out (a small bar at the bottom).
+            **New:** Wave speaks English, Lithuanian and Russian (EN / LT / RU at the top).
 
             Download **Wave.html** and open it in any browser — no install needed.
 

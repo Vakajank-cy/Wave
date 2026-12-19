@@ -1,3 +1,19 @@
+/* ---------- Languages: English, Lithuanian, Russian ---------- */
+const WORDS = {
+  en: { slogan: "YOUR MUSIC. YOUR FREEDOM.", welcome: "WELCOME TO YOUR SOUNDTRACK", feel: "Feel the <span>wave.</span>", your: "Your music, your way. No ads, no drama.", add: "+ Add your music", tracks: "Your tracks", start: "Add audio files from your device to get started.", nothing: "Nothing playing", pause: "Ⅱ Pause", resume: "▶ Resume", play: "▶ Play", remove: "Remove", notAudio: "Those files don't look like audio. Try MP3, M4A, WAV, FLAC or OGG.", title: "Wave — Free Music Player" },
+  lt: { slogan: "TAVO MUZIKA. TAVO LAISVĖ.", welcome: "SVEIKAS ATVYKĘS Į SAVO GARSO TAKELĮ", feel: "Pajusk <span>bangą.</span>", your: "Tavo muzika, kaip tau patinka. Be reklamų, be dramų.", add: "+ Pridėti muzikos", tracks: "Tavo dainos", start: "Pridėk garso failų iš savo įrenginio ir pradėk klausytis.", nothing: "Niekas negroja", pause: "Ⅱ Pauzė", resume: "▶ Tęsti", play: "▶ Groti", remove: "Pašalinti", notAudio: "Šie failai nepanašūs į garsą. Bandyk MP3, M4A, WAV, FLAC ar OGG.", title: "Wave — nemokamas muzikos grotuvas" },
+  ru: { slogan: "ТВОЯ МУЗЫКА. ТВОЯ СВОБОДА.", welcome: "ДОБРО ПОЖАЛОВАТЬ В ТВОЙ САУНДТРЕК", feel: "Почувствуй <span>волну.</span>", your: "Твоя музыка, как ты хочешь. Без рекламы и драмы.", add: "+ Добавить музыку", tracks: "Твои треки", start: "Добавь аудиофайлы со своего устройства, чтобы начать.", nothing: "Ничего не играет", pause: "Ⅱ Пауза", resume: "▶ Продолжить", play: "▶ Играть", remove: "Удалить", notAudio: "Эти файлы не похожи на аудио. Попробуй MP3, M4A, WAV, FLAC или OGG.", title: "Wave — бесплатный музыкальный плеер" },
+};
+let LANG = (() => { try { return localStorage.getItem("wave-lang"); } catch { return null; } })() || ((navigator.language || "").slice(0, 2) in WORDS ? navigator.language.slice(0, 2) : "en");
+const t = (k) => WORDS[LANG][k] ?? WORDS.en[k];
+function applyLang() {
+  document.documentElement.lang = LANG;
+  document.title = t("title");
+  document.querySelectorAll("[data-i]").forEach((el) => { if (el.id === "playing" && typeof current !== "undefined" && current >= 0) return; el[el.dataset.html ? "innerHTML" : "textContent"] = t(el.dataset.i); });
+  document.querySelectorAll("#langs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === LANG));
+}
+document.querySelectorAll("#langs button").forEach((b) => (b.onclick = () => { LANG = b.dataset.l; try { localStorage.setItem("wave-lang", LANG); } catch {} applyLang(); if (typeof render === "function") render(); }));
+
 const files = document.getElementById("files");
 const tracks = document.getElementById("tracks");
 const message = document.getElementById("message");
@@ -85,7 +101,7 @@ function removeSong(index) {
     audio.removeAttribute("src");
     audio.load();
     current = -1;
-    playing.textContent = "Nothing playing";
+    playing.textContent = t("nothing");
   } else if (index < current) {
     current--;
   }
@@ -106,12 +122,12 @@ function render() {
 
     const play = document.createElement("button");
     const isPlaying = index === current && !audio.paused;
-    play.textContent = isPlaying ? "Ⅱ Pause" : index === current ? "▶ Resume" : "▶ Play";
+    play.textContent = isPlaying ? t("pause") : index === current ? t("resume") : t("play");
     play.onclick = () => playSong(index);
 
     const remove = document.createElement("button");
     remove.className = "remove";
-    remove.title = "Remove";
+    remove.title = t("remove");
     remove.textContent = "✕";
     remove.onclick = () => removeSong(index);
 
@@ -137,7 +153,7 @@ files.addEventListener("change", async event => {
 
   if (picked.length === 0) {
     message.hidden = false;
-    message.textContent = "Those files don't look like audio. Try MP3, M4A, WAV, FLAC or OGG.";
+    message.textContent = t("notAudio");
   }
   render();
 });
@@ -197,3 +213,5 @@ if ("mediaSession" in navigator) {
   }
   render();
 })();
+
+applyLang();

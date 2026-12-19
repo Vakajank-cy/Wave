@@ -10,29 +10,30 @@
 <body>
   <header>
     <div class="logo">≋ wave<span>.</span></div>
-    <p>YOUR MUSIC. YOUR FREEDOM.</p>
+    <p data-i="slogan">YOUR MUSIC. YOUR FREEDOM.</p>
+    <div class="langs" id="langs"><button data-l="en">EN</button><button data-l="lt">LT</button><button data-l="ru">RU</button></div>
   </header>
 
   <main>
     <section class="hero">
-      <p class="tag">WELCOME TO YOUR SOUNDTRACK</p>
-      <h1>Feel the <span>wave.</span></h1>
-      <p>Your music, your way. No ads, no drama.</p>
+      <p class="tag" data-i="welcome">WELCOME TO YOUR SOUNDTRACK</p>
+      <h1 data-i="feel" data-html="1">Feel the <span>wave.</span></h1>
+      <p data-i="your">Your music, your way. No ads, no drama.</p>
       <label class="add">
-        + Add your music
+        <span data-i="add">+ Add your music</span>
         <input id="files" type="file" accept="audio/*" multiple hidden>
       </label>
     </section>
 
     <section>
-      <h2>Your tracks</h2>
-      <p id="message">Add audio files from your device to get started.</p>
+      <h2 data-i="tracks">Your tracks</h2>
+      <p id="message" data-i="start">Add audio files from your device to get started.</p>
       <div id="tracks"></div>
     </section>
   </main>
 
   <footer>
-    <div id="playing">Nothing playing</div>
+    <div id="playing" data-i="nothing">Nothing playing</div>
     <div class="controls">
       <button id="prev">|◀</button>
       <button id="toggle">▶</button>

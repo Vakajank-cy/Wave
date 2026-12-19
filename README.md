@@ -1,6 +1,6 @@
 # ≋ Wave
 
-**A free, simple music player that runs in your browser.** No account, no ads, no uploads: your songs stay on your device.
+**A free, simple music player that runs in your browser.** No account, no ads, no uploads: your songs stay on your device. In English, Lithuanian and Russian (switch with EN / LT / RU).
 
 
 ## Download
