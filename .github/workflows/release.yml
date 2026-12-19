@@ -21,4 +21,26 @@ jobs:
             **New:** Wave tells you when a new version is out (a small bar at the bottom).
 
             Download **Wave.html** and open it in any browser — no install needed.
+
+            **Apps for every device** are attached too: Windows (`-Setup-` installer or `portable.exe`), Mac (`.dmg`: arm64 = Apple chip, x64 = Intel), Linux (`.AppImage` or `.deb`), Android (`.apk`) and iPhone (`.ipa`, install with AltStore or Sideloadly).
           files: Wave.html
+      - name: Keep the page for the apps
+        run: mkdir -p _web && cp "Wave.html" _web/index.html
+      - uses: actions/upload-artifact@v4
+        with: { name: web, path: _web }
+
+  apps:
+    needs: release
+    uses: Vakajank-cy/nova-setup/.github/workflows/web-app.yml@main
+    permissions:
+      contents: write
+    with:
+      tag: ${{ inputs.tag || github.ref_name }}
+      name: "Wave"
+      id: com.vakajank.wave
+      file: Wave
+      icon: assets/icon.png
+      background: "#120f24"
+      accent: "#8a5cf6"
+      description: "Wave: internet radio from around the world."
+      description-lt: "Wave: internetinis radijas iš viso pasaulio."

@@ -7,6 +7,18 @@
 
 **[⬇ Download Wave.html](../../releases/latest/download/Wave.html)** — open it in any browser (Windows, Mac, Linux or phone). Nothing to install.
 
+### Apps for every device
+
+On the [latest release](../../releases/latest) you can also download a real app:
+
+| Device | File |
+|---|---|
+| Windows | `Wave-Setup-x.y.z.exe` (installer) or `Wave-x.y.z-portable.exe` |
+| Mac | `Wave-x.y.z-mac-arm64.dmg` (Apple chip) or `-mac-x64.dmg` (Intel) |
+| Linux | `Wave-x.y.z-linux-x64.AppImage` or `.deb` |
+| Android | `Wave.apk` |
+| iPhone | `Wave.ipa` (install with AltStore or Sideloadly) |
+
 ## Features
 
 - Add songs from your computer or phone (MP3, M4A/AAC, WAV, FLAC, OGG, Opus, WebM).
